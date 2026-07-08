@@ -117,6 +117,7 @@ function initializeLanguage() {
   document.body.setAttribute("data-lang", currentLang)
   updateLanguageToggleButton()
   updatePageTitle()
+  updateCvLink()
 }
 
 function toggleLanguage() {
@@ -125,6 +126,17 @@ function toggleLanguage() {
   localStorage.setItem("language", currentLang)
   updateLanguageToggleButton()
   updatePageTitle()
+  updateCvLink()
+}
+
+function updateCvLink() {
+  const cvLinks = document.querySelectorAll(".cv-download-link")
+  cvLinks.forEach((link) => {
+    const cvHref = currentLang === "ru" ? link.dataset.cvRu : link.dataset.cvEn
+    if (cvHref) {
+      link.setAttribute("href", cvHref)
+    }
+  })
 }
 
 function updateLanguageToggleButton() {

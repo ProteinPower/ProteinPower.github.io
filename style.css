@@ -846,6 +846,16 @@ p.main-description {
   overflow-wrap: break-word;
 }
 
+.result-summary-bar {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-primary);
+  text-align: center;
+  margin-top: 24px;
+}
+
 /* Project Content */
 .project-content {
   padding: 0px 0;
