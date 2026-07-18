@@ -12,141 +12,141 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260718">
 </head>
 <body data-lang="ru">
     <!-- Header -->
     <div id="header-placeholder"></div>
 
-    <!-- Main Content -->    <main class="main-content">
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="section">
-                <div class="hero-content">
-                    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-layout">
 
-                    <div class="hero-portrait">
-                        <img src="Vlad_portrait.png" alt="Vlad Tarakanov" width="284">
-                    </div>
-                    <h1 class="hero-title">
-                        <span class="lang-ru">Владислав Тараканов</span>
-                        <span class="lang-en">Vladislav Tarakanov</span>
-                    </h1>
-                    
-                    <div class="hero-gap">
-                    <!-- <p class="hero-description">-->
-                          <span class="lang-ru">Продуктовый дизайнер. Превращаю сложные сценарии в понятные интерфейсы, которые работают в проде. Опыт — от внутренних сервисов до крупных B2C-платформ. Работаю в подходе double diamond, защищаю UX через диалог с разработкой.</span>
-                            <span class="lang-en">Product Designer. I transform complex workflows into intuitive interfaces that work in production. Experience ranges from internal services to major B2C platforms. I work within the double diamond approach, advocating for UX through dialogue with development.</span>                
-                                
-                            <!-- </p>
-                    </div>
-          
-                    <div class="skills-list">
-                            <span class="skill-tag"><span class="dot-before"> Product Design</span></span>
-                            <span class="skill-tag"><span class="dot-before"> Mobile UX/UI</span></span>
-                            <span class="skill-tag"><span class="dot-before">Design Systems</span></span>
-                            <span class="skill-tag"><span class="dot-before">User Research</span></span>
-                            <span class="skill-tag"><span class="dot-before">Prototyping</span></span>
-                            <span class="skill-tag"><span class="dot-before">AI/ML Interfaces</span></span>
-                   
-                    </div>-->
-                    <a href="#projects" class="latest-projects-btn">
-                        <span class="lang-ru">Последние проекты</span>
-                        <span class="lang-en">Latest Projects</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-                        </svg>
-                    </a>
-            </div>
-        </section>
+            <!-- Profile Sidebar -->
+            <aside class="sidebar-card" id="home">
+                <div class="sidebar-photo">
+                    <img src="v-brudda.png" alt="Vlad Tarakanov" loading="lazy">
+                </div>
 
-        <!-- Expertise Section -->
-       <!-- <section class="expertise py-medium">
-            <div class="section">
-                <h2 class="section-title text-center">
-                    <span class="lang-ru">Специализация</span>
-                    <span class="lang-en">Expertise</span>
-                </h2>
-                <div class="grid-3">
-                    <div class="card expertise-card">
-                        <div class="expertise-icon">🤖</div>
-                        <h3>
-                            <span class="lang-ru">AI-инструменты и ассистенты</span>
-                            <span class="lang-en">AI Tools & Assistants</span>
-                        </h3>
-                        <p>
-                            <span class="lang-ru">Проектирование интерфейсов для AI-продуктов, чат-ботов и умных помощников</span>
-                            <span class="lang-en">Designing interfaces for AI products, chatbots and smart assistants</span>
-                        </p>
+                <h1 class="sidebar-name">
+                    <span class="lang-ru">Владислав Тараканов</span>
+                    <span class="lang-en">Vladislav Tarakanov</span>
+                </h1>
+
+                <p class="sidebar-bio">
+                    <span class="lang-ru">Продуктовый дизайнер с 4+ годами опыта в финтехе, стриминге и SaaS (<a href="https://www.sber.ru" target="_blank" rel="noopener" class="company-link">Sber</a>, <a href="https://aic.ru/" target="_blank" rel="noopener" class="company-link">AIC</a>, <a href="https://kion.ru" target="_blank" rel="noopener" class="company-link">KION</a>, <a href="https://www.mts.ru" target="_blank" rel="noopener" class="company-link">MTC</a>).</span>
+                    <span class="lang-en">Product designer with 4+ years across fintech, streaming and SaaS (<a href="https://www.sber.ru" target="_blank" rel="noopener" class="company-link">Sber</a>, <a href="https://aic.ru/" target="_blank" rel="noopener" class="company-link">AIC</a>, <a href="https://kion.ru" target="_blank" rel="noopener" class="company-link">KION</a>, <a href="https://www.mts.ru" target="_blank" rel="noopener" class="company-link">MTS</a>).</span>
+                </p>
+
+                <div class="sidebar-block">
+                    <div class="main-detail-label">
+                        <span class="lang-ru">Опыт</span>
+                        <span class="lang-en">Experience</span>
                     </div>
-                    <div class="card expertise-card">
-                        <div class="expertise-icon">📱</div>
-                        <h3>
-                            <span class="lang-ru">Медиа-платформы</span>
-                            <span class="lang-en">Media Platforms</span>
-                        </h3>
-                        <p>
-                            <span class="lang-ru">Стриминговые сервисы, контент-платформы и мобильные медиа-приложения</span>
-                            <span class="lang-en">Streaming services, content platforms and mobile media applications</span>
-                        </p>
+                    <p class="sidebar-text">
+                        <span class="lang-ru">Сейчас: Product Designer в Sber (СберПочта), редизайн мобильного почтового клиента c AI-функционалом.</span>
+                        <span class="lang-en">Currently: Product Designer at Sber (SberMail), redesigning the mobile mail client with AI-functionality.</span>
+                    </p>
+                </div>
+
+                <div class="sidebar-block">
+                    <div class="main-detail-label">
+                        <span class="lang-ru">Принципы</span>
+                        <span class="lang-en">Vision</span>
                     </div>
-                    <div class="card expertise-card">
-                        <div class="expertise-icon">🎙️</div>
-                        <h3>
-                            <span class="lang-ru">Голосовые интерфейсы</span>
-                            <span class="lang-en">Voice Interfaces</span>
-                        </h3>
-                        <p>
-                            <span class="lang-ru">Дизайн голосового взаимодействия и умных колонок</span>
-                            <span class="lang-en">Voice interaction design and smart speakers</span>
-                        </p>
+
+                     <p class="sidebar-values">
+                        <span class="lang-ru">Проектирую со смыслом — делаю сложные продукты простыми в использовании.</span>
+                        <span class="lang-en">I design with purpose — making complex products simple to use.</span>
+                    </p>
+                    <!--
+                    <ul class="sidebar-values">
+                        <li>
+                            <span class="lang-ru">Ясная логика и внимание к деталям в каждом сценарии</span>
+                            <span class="lang-en">Clear logic and attention to detail in every flow</span>
+                        </li>
+                        <li>
+                            <span class="lang-ru">Отстаиваю решения через диалог с разработкой и данными, а не только картинкой</span>
+                            <span class="lang-en">I defend decisions through dialogue with engineering and data, not just visuals</span>
+                        </li>
+                        <li>
+                            <span class="lang-ru">AI использую для скорости (аудит, прототипы), а не вместо собственного мышления</span>
+                            <span class="lang-en">I use AI for speed (audits, prototypes), not as a replacement for thinking</span>
+                        </li>
+                    </ul>< !-->
+                </div>
+
+                
+                <div class="contact-wrap">
+                    <button type="button" class="contact-btn" onclick="toggleContact()" aria-haspopup="true" aria-expanded="false" aria-controls="contactPopover">
+                        <span class="lang-ru">Контакт</span>
+                        <span class="lang-en">Contact</span>
+                    </button>
+
+                    <div class="contact-popover popover" id="contactPopover">
+                        <button type="button" class="site-menu-contact-row copy-email" data-email="tarakanav@gmail.com" onclick="copyEmail(this)">
+                            <span class="site-menu-contact-left">
+                                <svg class="site-menu-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                                <span class="site-menu-contact-label">Email</span>
+                            </span>
+                            <span class="site-menu-contact-value">
+                                <span class="copy-email-text">tarakanav@gmail.com</span>
+                            </span>
+                        </button>
+                        <a href="https://t.me/vlad_tarakanov" class="site-menu-contact-row" target="_blank" rel="noopener">
+                            <span class="site-menu-contact-left">
+                                <svg class="site-menu-contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.2-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.242-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                                <span class="site-menu-contact-label">Telegram</span>
+                            </span>
+                            <span class="site-menu-contact-value">vlad_tarakanov</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/vladtarakanov/" class="site-menu-contact-row" target="_blank" rel="noopener">
+                            <span class="site-menu-contact-left">
+                                <svg class="site-menu-contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                <span class="site-menu-contact-label">LinkedIn</span>
+                            </span>
+                            <span class="site-menu-contact-value">vladtarakanov</span>
+                        </a>
+                        <a href="https://github.com/ProteinPower" class="site-menu-contact-row" target="_blank" rel="noopener">
+                            <span class="site-menu-contact-left">
+                                <svg class="site-menu-contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                                <span class="site-menu-contact-label">GitHub</span>
+                            </span>
+                            <span class="site-menu-contact-value">ProteinPower</span>
+                        </a>
                     </div>
                 </div>
-            </div>
-        </section> -->
-        
-        
 
-        <!-- Projects Section -->
-        <section id="projects" class="projects">
-            <div class="section">
+                <div class="sidebar-links">
+                    <a href="CV_Vladialav_Tarakanov_Product_Designer_RU.pdf"
+                       data-cv-ru="CV_Vladialav_Tarakanov_Product_Designer_RU.pdf"
+                       data-cv-en="CV_Vladialav_Tarakanov_Product_Designer_ENG.pdf"
+                       class="sidebar-link cv-link" target="_blank" rel="noopener">
+                        <span class="lang-ru">Смотреть CV</span>
+                        <span class="lang-en">Read CV</span>
+                    </a>
+                    <a href="visuals.html" class="sidebar-link sidebar-link-visuals">
+                        <span class="lang-ru">  Визуал</span>
+                        <span class="lang-en">Visuals</span>
+                        <svg class="visuals-star" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0c0 6 2 10 6 12-4 2-6 6-6 12 0-6-2-10-6-12 4-2 6-6 6-12Z"/>
+                        </svg>
+                    </a>
+                </div>
 
+                <div class="scroll-hint">
+                    <span class="lang-ru"> </span>
+                    <span class="lang-en"> </span>
+                    <span class="scroll-hint-arrow" aria-hidden="true">↓</span>
+                </div>
+            </aside>
 
+            <!-- Projects -->
+            <div class="main-col">
+                <section id="projects" class="projects">
 
-            <!--<section class="about">
-                
-                    
-                        <div>
-                            <h3 class="section-title">
-                                <span class="lang-ru">Проекты</span>
-                                <span class="lang-en">Projects</span>
-                            </h3>
-                            <p>
-                                <span class="lang-ru">Кейс-стади с подробным описанием процесса: проблема, подход, решение, результат</span>
-                                <span class="lang-en">Case studies with detailed process description: problem, approach, solution, outcome</span>
-                            </p>
-                        </div>
-                    
-                    
-                
-            </section>-->
-                  <!--<h2 class="section-title text-center">
-                    <span class="lang-ru">Проекты</span>
-                    <span class="lang-en">Projects</span>
-                </h2>
-
-                    <p class="hero-description">
-                        <span class="lang-ru">Кейс-стади с подробным описанием процесса: проблема, подход, решение, результат</span>
-                        <span class="lang-en">Case studies with detailed process description: problem, approach, solution, outcome</span>
-                    </p> -->
-
-                
-
-
-                <!-- Project-section -->
-                <div class="case-study project-section">
+                    <div class="case-study">
 
                         <div class="main-content">
                             <div class="main-type">
@@ -154,12 +154,12 @@
                                 <span class="lang-en">MAIL CLIENT • B2C / FINTECH</span>
                             </div>
                             <h3>
-                                <span class="lang-ru">Как я переосмыслил почтовый клиент и перенёс его на новую дизайн-систему за 4 месяца</span>
-                                <span class="lang-en">How I Reimagined a Mail Client and Migrated It to a New Design System in 4 Months</span>
+                                <span class="lang-ru">Как я переосмыслил почтовый клиент и перенёс его на новую дизайн-систему за 4 месяца</span>
+                                <span class="lang-en">How I Reimagined a Mail Client and Migrated It to a New Design System in 4 Months</span>
                             </h3>
                             <p class="main-description">
-                                <span class="lang-ru">Перенос почтового клиента на новую дизайн-систему (внутренняя DS компании + Material 3) — 7+ сценариев за один квартал.</span>
-                                <span class="lang-en">Migrating a mail client to a new design system (the company's internal DS + Material 3) — 7+ scenarios in one quarter.</span>
+                                <span class="lang-ru">Перенос почтового клиента на новую дизайн-систему (внутренняя DS компании + Material 3): 7+ сценариев за один квартал.</span>
+                                <span class="lang-en">Migrating a mail client to a new design system (the company's internal DS + Material 3): 7+ scenarios in one quarter.</span>
                             </p>
                             <div class="main-details">
                                 <div>
@@ -193,7 +193,7 @@
                                         <span class="lang-en">Tags</span>
                                     </div>
                                     <div class="main-detail-value">
-                                        <span class="lang-ru">UX Research, <br> Design Systems и т.д.</span>
+                                        <span class="lang-ru">UX Research, <br> Design Systems и т.д.</span>
                                         <span class="lang-en">UX Research, <br> Design Systems, etc.</span>
 
                                     </div>
@@ -211,23 +211,17 @@
 
                             <a href="project-mail-redesign.html" >
                                 <div class="cover-image">
-                                    <img src="pr-mail-cover.png" alt="Mail Client Redesign" />
+                                    <img src="pr-mail-cover.png" alt="Mail Client Redesign" loading="lazy" />
                                 </div>
                             </a>
-                        
+
                             <a href="project-mail-redesign.html" class="case-link">
                                 <span class="lang-ru">Читать кейс</span>
                                 <span class="lang-en">View Case Study</span>
-                                ->
-                            </a>        
-                            </div>                    
+                                →
+                            </a>
+                            </div>
                         </div>
-
-
-
-
-                    <!-- Case Study 1 -->
-
 
                         <div class="main-content">
                             <div class="main-type">
@@ -239,8 +233,8 @@
                                 <span class="lang-en">How Redesigning the PIN Screen Improved Input Speed from 20s to 4s</span>
                             </h3>
                             <p class="main-description">
-                                <span class="lang-ru">Переделали экран PIN-кода на основе исследований и обратной связи от пользователей. Результат: +30% к скорости, ноль обращений в поддержку по теме.</span>
-                                <span class="lang-en">Redesigned the PIN screen based on user research. Result: 30% faster input, zero support tickets.</span>
+                                <span class="lang-ru">Переделали экран PIN-кода на основе исследований и обратной связи от пользователей. Результат: +30% к скорости, ноль обращений в поддержку по теме.</span>
+                                <span class="lang-en">Redesigned the PIN screen based on user research. Result: 30% faster input, zero support tickets.</span>
                             </p>
                             <div class="main-details">
                                 <div>
@@ -258,7 +252,7 @@
                                         <span class="lang-ru">Платформа</span>
                                         <span class="lang-en">Platform</span>
                                     </div>
-                                
+
                                     <div class="main-detail-value">
                                         <span>iOS</span>
                                     </div>
@@ -267,16 +261,16 @@
                                         <span>Android</span>
                                     </div>
                                 </div>
-                            
+
                                 <div>
                                     <div class="main-detail-label">
                                         <span class="lang-ru">Теги</span>
                                         <span class="lang-en">Team</span>
                                     </div>
                                     <div class="main-detail-value">
-                                        <span class="lang-ru">Переговоры, <br> Продуктовый дизайн и т.д.</span>                               
+                                        <span class="lang-ru">Переговоры, <br> Продуктовый дизайн и т.д.</span>
                                         <span class="lang-en">Stakeholder Management, <br> Product Design, etc.</span>
-                                        
+
                                     </div>
                                 </div>
                                 <div>
@@ -290,213 +284,34 @@
 
                             <div class="hover-scale">
 
-                            <a href="project-pin-mobile.html" > 
+                            <a href="project-pin-mobile.html" >
                                 <div class="cover-image">
-                                    <img src="pr-pin-cover.png" alt="Pin Case" />
+                                    <img src="pr-pin-cover.png" alt="Pin Case" loading="lazy" />
                                 </div>
                             </a>
-                        
+
                             <a href="project-pin-mobile.html" class="case-link">
                                 <span class="lang-ru">Читать кейс</span>
                                 <span class="lang-en">View Case Study</span>
-                                ->
-                            </a>        
-                            </div>                    
-                        </div>
-
-
-                    <!-- Case Study 2 --> 
-
-
-
-
-
-
-
-                    <div class="main-content py-large">
-                        <div class="main-type">
-                            <span class="lang-ru">AI-АССИСТЕНТ • B2C</span>
-                            <span class="lang-en">AI ASSISTANT • B2C</span>
-                        </div>
-                        <h3>
-                            <span class="lang-ru">Голосовой ассистент для TV</span>
-                            <span class="lang-en">Voice Assistant for TV</span>
-                        </h3>
-                        <p class="main-description">
-                            <span class="lang-ru">
-                            Я участвовал в адаптации голосового ассистента из мобильной версии в интерфейс Smart TV. Вместе с командой мы с нуля прорабатывали UI-компоненты, выбирали MVP-сценарии и тестировали взаимодействие. 
-                            </span>
-                            <span class="lang-en">I worked on adapting a voice assistant from mobile to the Smart TV interface. Together with the team, we designed UI components from scratch, defined MVP scenarios, and tested interactions. 
-                        </p>
-                        <div class="main-details">
-                            <div>
-                                <div class="main-detail-label">
-                                    <span class="lang-ru">Роль</span>
-                                    <span class="lang-en">Role</span>
-                                </div>
-                                
-                                <div class="main-detail-value">
-                                    <span class="lang-ru">Продуктовый Дизайнер</span>
-                                    <span class="lang-en">Product Designer</span>
-                                    
-                                    </div>
-                            </div>
-
-
-                            <div>
-                                <div class="main-detail-label">
-                                    <span class="lang-ru">Платформа</span>
-                                    <span class="lang-en">Platform</span>
-                                </div>
-                                
-                                <div class="main-detail-value">
-                                    <span class="lang-ru">Android TV</span>
-                                    <span class="lang-en">Android TV</span> </div>
-                            </div>
-                            
-
-                            <div>
-                                <div class="main-detail-label">
-                                    <span class="lang-ru">Теги</span>
-                                    <span class="lang-en">Tags</span>
-                                </div>
-                                <div class="main-detail-value">
-                                    <span class="lang-ru">UI/UX-дизайн, <br>Исследование и тд.</span>                               
-                                    <span class="lang-en">UI/UX Design, <br>Research, etc.</span>
-
-                                </div>
-                            </div>
-                            <div>
-                                <div class="main-detail-label">
-                                    <span class="lang-ru">Время</span>
-                                    <span class="lang-en">Timeline</span>
-                                </div>
-                                <div class="main-detail-value">3 <span class="lang-ru">месяца</span><span class="lang-en">months</span></div>
-                            </div>
-                        </div>
-
-                        <div class="hover-scale">
-
-                            <a href="project-ai-assistant.html" > 
-                            <div class="cover-image">
-                                <img src="pr-ai-assistant-cover.png" alt="Voice Interface Project" />
-                            </div>
-                        </a>
-                        
-
-
-                        <a href="project-ai-assistant.html" class="case-link">
-                            <span class="lang-ru">Читать кейс</span>
-                            <span class="lang-en">View Case Study</span>
-                            ->
-                        </a>
-
-
-                        </div>
-
-                        
-                    </div>
-
-
-                    <div class="main-content py-large">
-                        <div class="main-type">
-                            <span class="lang-ru">УМНОЕ КОЛЬЦО • ТЕСТОВОЕ</span>
-                            <span class="lang-en">SMART RING • TEST TASK</span>
-                        </div>
-                        <h3>
-                            <span class="lang-ru">Редизайн главной для приложения умного кольца</span>
-                            <span class="lang-en">Redesign of the main screen for a smart ring app</span>
-                        </h3>
-                        <p class="main-description">
-                            <span class="lang-ru">
-                            Анализ текущего экрана, бенчмаркинг и разработка концепта главного экрана приложения для управления умным кольцом.
-                            </span>
-                            <span class="lang-en">Analyzing the current screen, benchmarking and developing a concept for the main screen of a smart ring management app.</span>
-                        </p>
-                        <div class="main-details">
-
-
-                        </div>
-
-                        <div class="hover-scale">
-
-                            <a href="https://www.figma.com/design/65jrpa0m6Bm7IWhrwUdAR0/%F0%9F%A9%BB-Smart-Ring-test-Vlad-Tarakanov?node-id=4-740&t=ZLzZPvEPgOc2DVHw-1" > 
-                                <div class="cover-image">
-                                    <img src="test-smart-ring.png" alt="Smart-ring" />
-                                </div>
+                                →
                             </a>
-
-                        <a href="https://www.figma.com/design/65jrpa0m6Bm7IWhrwUdAR0/%F0%9F%A9%BB-Smart-Ring-test-Vlad-Tarakanov?node-id=4-740&t=ZLzZPvEPgOc2DVHw-1" class="case-link">
-                            <span class="lang-ru">Смотреть в Figma</span>
-                            <span class="lang-en">Open in Figma</span>
-                            ➚
-                        </a>
-
-
+                            </div>
                         </div>
 
-                        
-                    </div>
-
-                       <div class="main-content py-large">
-                        <div class="main-type">
-                            <span class="lang-ru">ИНФОРМИРОВАНИЕ • ТЕСТОВОЕ</span>
-                            <span class="lang-en">INFORMATIONAL • TEST TASK</span>
-                        </div>
-                        <h3>
-                            <span class="lang-ru">Разработка концепта приложения по информированию по вакцинации</span>
-                            <span class="lang-en">Development of a concept for a vaccination information app</span>
-                        </h3>
-                        <p class="main-description">
-                            <span class="lang-ru">
-                            Исследование проблемы и разработка концепта приложения для вакцинации населения.
-                            </span>
-                            <span class="lang-en">Researching the problem and developing a concept for a vaccination information app.</span>
-                        </p>
-                        <div class="main-details">
-
-
-                        </div>
-
-                        <div class="hover-scale">
-
-                            <a href="https://www.figma.com/design/SdZjFEf2ZXeKXbns3hjIWa/%F0%9F%92%8A-Vaccine-test-Vlad-Tarakanov?node-id=3-810&t=ZZxfPV0ElUxJCXb8-1" > 
-                                <div class="cover-image">
-                                    <img src="test-vaccine.png" alt="Smart-ring" />
-                                </div>
-                            </a>
-
-                        <a href="https://www.figma.com/design/SdZjFEf2ZXeKXbns3hjIWa/%F0%9F%92%8A-Vaccine-test-Vlad-Tarakanov?node-id=3-810&t=ZZxfPV0ElUxJCXb8-1" class="case-link">
-                            <span class="lang-ru">Смотреть в Figma</span>
-                            <span class="lang-en">Open in Figma</span>
-                            ➚
-                        </a>
-
-
-                        </div>
-
-                        
-                    </div>
-
-                  
-                    
-
-                    
-                    
-                    <!-- Case Study 2 -->
-                    <!-- 
-                         <div class="main-content py-large">
+                        <div class="main-content py-large">
                             <div class="main-type">
-                                <span class="lang-ru">МЕДИЦИНСКОЕ ПРИЛОЖЕНИЕ</span>
-                                <span class="lang-en">MEDICINE APP</span>
+                                <span class="lang-ru">AI-АССИСТЕНТ • B2C</span>
+                                <span class="lang-en">AI ASSISTANT • B2C</span>
                             </div>
                             <h3>
-                                <span class="lang-ru">Концепт приложения для вакцинации</span>
-                                <span class="lang-en">Vaccinacion App Concept</span>
+                                <span class="lang-ru">Голосовой ассистент для TV</span>
+                                <span class="lang-en">Voice Assistant for TV</span>
                             </h3>
                             <p class="main-description">
-                                <span class="lang-ru">Создание мобильного приложения для повышения осведомленности и охвата вакцинации населения от Минздрава РФ</span>
-                                <span class="lang-en">Development of a Mobile Application for Increasing Public Awareness and Vaccination Coverage by the Ministry of Health of the Russian Federation</span>
+                                <span class="lang-ru">
+                                Я участвовал в адаптации голосового ассистента из мобильной версии в интерфейс Smart TV. Вместе с командой мы с нуля прорабатывали UI-компоненты, выбирали MVP-сценарии и тестировали взаимодействие.
+                                </span>
+                                <span class="lang-en">I worked on adapting a voice assistant from mobile to the Smart TV interface. Together with the team, we designed UI components from scratch, defined MVP scenarios, and tested interactions.
                             </p>
                             <div class="main-details">
                                 <div>
@@ -504,11 +319,12 @@
                                         <span class="lang-ru">Роль</span>
                                         <span class="lang-en">Role</span>
                                     </div>
-                                     <div class="main-detail-value">
+
+                                    <div class="main-detail-value">
                                         <span class="lang-ru">Продуктовый Дизайнер</span>
                                         <span class="lang-en">Product Designer</span>
-                                    </div>
-                                
+
+                                        </div>
                                 </div>
 
 
@@ -517,112 +333,255 @@
                                         <span class="lang-ru">Платформа</span>
                                         <span class="lang-en">Platform</span>
                                     </div>
-                                
+
                                     <div class="main-detail-value">
-                                        <span>iOS</span>
-                                    </div>
-
+                                        <span class="lang-ru">Android TV</span>
+                                        <span class="lang-en">Android TV</span> </div>
                                 </div>
-
-
-
 
 
                                 <div>
                                     <div class="main-detail-label">
-                                        <span class="lang-ru">Команда</span>
-                                        <span class="lang-en">Team</span>
+                                        <span class="lang-ru">Теги</span>
+                                        <span class="lang-en">Tags</span>
                                     </div>
-                                    <div class="main-detail-value">1 <span class="lang-ru">человек</span><span class="lang-en">people</span></div>
+                                    <div class="main-detail-value">
+                                        <span class="lang-ru">UI/UX-дизайн, <br>Исследование и тд.</span>
+                                        <span class="lang-en">UI/UX Design, <br>Research, etc.</span>
+
+                                    </div>
                                 </div>
                                 <div>
                                     <div class="main-detail-label">
                                         <span class="lang-ru">Время</span>
                                         <span class="lang-en">Timeline</span>
                                     </div>
-                                    <div class="main-detail-value">2 <span class="lang-ru">недели</span><span class="lang-en">weeks</span></div>
+                                    <div class="main-detail-value">3 <span class="lang-ru">месяца</span><span class="lang-en">months</span></div>
                                 </div>
                             </div>
 
-                            <div class="hover-skew">
+                            <div class="hover-scale">
 
-                                <a href="project-vaccine.html" > 
+                                <a href="project-ai-assistant.html" >
                                 <div class="cover-image">
-                                    <img src="pr-vaccine-cover.png" alt="Voice Interface Project" />
+                                    <img src="pr-ai-assistant-cover.png" alt="Voice Interface Project" loading="lazy" />
                                 </div>
                             </a>
-                        
-                            <a href="project-vaccine.html" class="case-link">
+
+
+
+                            <a href="project-ai-assistant.html" class="case-link">
                                 <span class="lang-ru">Читать кейс</span>
                                 <span class="lang-en">View Case Study</span>
-                                ->
-                            </a>  
-                                 
+                                →
+                            </a>
 
 
                             </div>
 
-                                                
-                        </div>-->  
-
-
-
-                    
-
-
-
-                </div>
-
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="project-section">
-                <div class="grid-2" style="align-items: center;">
-                    <div>
-                         
-                        <h2 class="section-title">
-                            <span class="lang-ru">Обо мне</span>
-                            <span class="lang-en">About Me</span>
-                        </h2>
-                        <div class="text-center py-small">
-                        <img src="collage.png" alt="Vlad Tarakanov" style="border-radius: 4px; max-width: 100%; height: auto;" />
                         </div>
 
-                        <p style="margin-bottom: 32px;">
-                            <span class="lang-ru">Я за продуманные сценарии, ясную логику и внимание к деталям. Челленджу решения, понимаю техническую сторону и использую AI. Скейтборд, автоспорт и игры — это про меня вне работы.</span>
-                            <span class="lang-en">I value thoughtful workflows, clear logic, and attention to detail. I challenge solutions, understand the technical side, and leverage AI. Skateboarding, motorsports, and gaming are my passions outside of work.</span>
+                          <div class="main-content py-large">
+                            <div class="main-type">
+                                <span class="lang-ru">AI-АССИСТЕНТ • B2C</span>
+                                <span class="lang-en">AI ASSISTANT • B2C</span>
+                            </div>
+                            <h3>
+                                <span class="lang-ru">Разные мои визуалы</span>
+                                <span class="lang-en">Visuals</span>
+                            </h3>
+                            <p class="main-description">
+                                <span class="lang-ru">
+                                Всякие визуальные кайфушки которые я сделал.
+                                </span>
+                                <span class="lang-en">Various visual delights I've created.</span>
+                            <!--<div class="main-details">
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Роль</span>
+                                        <span class="lang-en">Role</span>
+                                    </div>
 
+                                    <div class="main-detail-value">
+                                        <span class="lang-ru">Продуктовый Дизайнер</span>
+                                        <span class="lang-en">Product Designer</span>
+
+                                        </div>
+                                </div>
+
+
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Платформа</span>
+                                        <span class="lang-en">Platform</span>
+                                    </div>
+
+                                    <div class="main-detail-value">
+                                        <span class="lang-ru">Android TV</span>
+                                        <span class="lang-en">Android TV</span> </div>
+                                </div>
+
+
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Теги</span>
+                                        <span class="lang-en">Tags</span>
+                                    </div>
+                                    <div class="main-detail-value">
+                                        <span class="lang-ru">UI/UX-дизайн, <br>Исследование и тд.</span>
+                                        <span class="lang-en">UI/UX Design, <br>Research, etc.</span>
+
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Время</span>
+                                        <span class="lang-en">Timeline</span>
+                                    </div>
+                                    <div class="main-detail-value">3 <span class="lang-ru">месяца</span><span class="lang-en">months</span></div>
+                                </div>
+                            </div>-->
+
+                            <div class="hover-scale">
+
+                                <a href="visuals.html" >
+                                <div class="cover-image">
+                                    <img src="pr-visuals.png" alt="Visuals" loading="lazy" />
+                                </div>
+                            </a>
+
+
+
+                            <a href="visuals.html" class="case-link">
+                                <span class="lang-ru">Перейти на страницу</span>
+                                <span class="lang-en">View Project</span>
+                                →
+                            </a>
+
+
+                            </div>
+
+                        </div>
+
+                       <!-- <div class="main-content py-large">
+                            <div class="main-type">
+                                <span class="lang-ru">УМНОЕ КОЛЬЦО • ТЕСТОВОЕ</span>
+                                <span class="lang-en">SMART RING • TEST TASK</span>
+                            </div>
+                            <h3>
+                                <span class="lang-ru">Редизайн главной для приложения умного кольца</span>
+                                <span class="lang-en">Redesign of the main screen for a smart ring app</span>
+                            </h3>
+                            <p class="main-description">
+                                <span class="lang-ru">
+                                Анализ текущего экрана, бенчмаркинг и разработка концепта главного экрана приложения для управления умным кольцом.
+                                </span>
+                                <span class="lang-en">Analyzing the current screen, benchmarking and developing a concept for the main screen of a smart ring management app.</span>
                             </p>
-                       
-                      <!--<  <p style="margin-bottom: 32px;">
-                            <span class="lang-ru">Глубоко копаю проблемы, нахожу самую суть и предлагаю решения которые идут в прод (обратная связь от разработчиков, дизайнеров и продактов из KION, MTS, AIC).</span>
-                            <span class="lang-en">I dive deep into problems, find the core issue, and propose solutions that actually get shipped (validated by feedback from designers, developers, and product managers at KION, MTS, and AIC).</span>
-                        </p>
-                        <p style="margin-bottom: 32px;">
-                            <span class="lang-ru">В свободное время увлекаюсь vibe-кодингом, видеоиграми и катаюсь на скейтборде. Давайте общаться!</span>
-                            <span class="lang-en">In my free time, I'm into vibe-coding, video games, and skateboarding. Let's connect!</span>
-                        </p>>-->
+                            <div class="main-details">
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Платформа</span>
+                                        <span class="lang-en">Platform</span>
+                                    </div>
+                                    <div class="main-detail-value">
+                                        <span>iOS</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Время</span>
+                                        <span class="lang-en">Timeline</span>
+                                    </div>
+                                    <div class="main-detail-value">1 <span class="lang-ru">неделя</span><span class="lang-en">week</span></div>
+                                </div>
+                            </div>
+
+                            <div class="hover-scale">
+
+                                <a href="https://www.figma.com/design/65jrpa0m6Bm7IWhrwUdAR0/%F0%9F%A9%BB-Smart-Ring-test-Vlad-Tarakanov?node-id=4-740&t=ZLzZPvEPgOc2DVHw-1" >
+                                    <div class="cover-image">
+                                        <img src="test-smart-ring.png" alt="Smart-ring" loading="lazy" />
+                                    </div>
+                                </a>
+
+                            <a href="https://www.figma.com/design/65jrpa0m6Bm7IWhrwUdAR0/%F0%9F%A9%BB-Smart-Ring-test-Vlad-Tarakanov?node-id=4-740&t=ZLzZPvEPgOc2DVHw-1" class="case-link">
+                                <span class="lang-ru">Смотреть в Figma</span>
+                                <span class="lang-en">Open in Figma</span>
+                                ➚
+                            </a>
+
+
+                            </div>
+
+                        </div> !-->
+
+                        <!---<div class="main-content py-large">
+                            <div class="main-type">
+                                <span class="lang-ru">ИНФОРМИРОВАНИЕ • ТЕСТОВОЕ</span>
+                                <span class="lang-en">INFORMATIONAL • TEST TASK</span>
+                            </div>
+                            <h3>
+                                <span class="lang-ru">Разработка концепта приложения по информированию по вакцинации</span>
+                                <span class="lang-en">Development of a concept for a vaccination information app</span>
+                            </h3>
+                            <p class="main-description">
+                                <span class="lang-ru">
+                                Исследование проблемы и разработка концепта приложения для вакцинации населения.
+                                </span>
+                                <span class="lang-en">Researching the problem and developing a concept for a vaccination information app.</span>
+                            </p>
+                            <div class="main-details">
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Платформа</span>
+                                        <span class="lang-en">Platform</span>
+                                    </div>
+                                    <div class="main-detail-value">
+                                        <span>iOS</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="main-detail-label">
+                                        <span class="lang-ru">Время</span>
+                                        <span class="lang-en">Timeline</span>
+                                    </div>
+                                    <div class="main-detail-value">1 <span class="lang-ru">неделя</span><span class="lang-en">week</span></div>
+                                </div>
+                            </div>
+
+                            <div class="hover-scale">
+
+                                <a href="https://www.figma.com/design/SdZjFEf2ZXeKXbns3hjIWa/%F0%9F%92%8A-Vaccine-test-Vlad-Tarakanov?node-id=3-810&t=ZZxfPV0ElUxJCXb8-1" >
+                                    <div class="cover-image">
+                                        <img src="test-vaccine.png" alt="Vaccine App" loading="lazy" />
+                                    </div>
+                                </a>
+
+                            <a href="https://www.figma.com/design/SdZjFEf2ZXeKXbns3hjIWa/%F0%9F%92%8A-Vaccine-test-Vlad-Tarakanov?node-id=3-810&t=ZZxfPV0ElUxJCXb8-1" class="case-link">
+                                <span class="lang-ru">Смотреть в Figma</span>
+                                <span class="lang-en">Open in Figma</span>
+                                ➚
+                            </a>
+
+
+                            </div>
+
+                        </div>!-->
+
 
                         
-                        <!--<div class="skills-list">
-                            <span class="skill-tag">Product Design</span>
-                            <span class="skill-tag">Mobile UX/UI</span>
-                            <span class="skill-tag">Design Systems</span>
-                            <span class="skill-tag">User Research</span>
-                            <span class="skill-tag">Prototyping</span>
-                            <span class="skill-tag">AI/ML Interfaces</span>
-                        </div>-->
-                    </div>
-                
-                </div>
-            </div>
-        </section>
 
-      
+                    </div>
+                </section>
+            </div>
+
+        </div>
     </main>
 
     <!-- Footer -->
     <div id="footer-placeholder"></div>
 
-     <script src="script.js" defer></script>
+     <script src="script.js?v=20260718" defer></script>
 </body>
 </html>

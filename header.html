@@ -1,4 +1,7 @@
-<!-- Header -->
+<!-- Индикатор прогресса скролла по странице -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Header (полная шапка — только на внутренних страницах) -->
 <header class="navbar">
     <div class="nav-container">
         <div class="logo-container">
@@ -6,98 +9,79 @@
                 <span class="lang-ru">Владислав Тараканов</span>
                 <span class="lang-en">Vladislav Tarakanov</span>
             </a>
-            <div class="logo-subtitle">
-                <span class="lang-ru">Продуктовый дизайнер</span>
-                <span class="lang-en">Product Designer</span>
-            </div>
+            <span class="breadcrumb-sep" id="breadcrumbSep" hidden>/</span>
+            <span class="breadcrumb-current" id="breadcrumbCurrent"></span>
         </div>
 
-        <!-- Desktop Navigation -->
-        <nav class="nav-menu">
-            <a href="index.html#projects" class="nav-link">
-                <span class="lang-ru">Проекты</span>
-                <span class="lang-en">Projects</span>
-            </a>
-              <a href="visuals.html" class="nav-link">
-                <span class="lang-ru">Визуал</span>
-                <span class="lang-en">Visuals</span>
-            </a>
-           <!-- <a href="index.html#about" class="nav-link">
-                <span class="lang-ru">О себе</span>
-                <span class="lang-en">About</span> 
-            </a>-->
-            <a href="CV_Vladialav_Tarakanov_Product_Designer_RU.pdf"
-               data-cv-ru="CV_Vladialav_Tarakanov_Product_Designer_RU.pdf"
-               data-cv-en="CV_Vladialav_Tarakanov_Product_Designer_ENG.pdf"
-               class="nav-link cv-download-link" download>
-                <span class="lang-ru">Скачать CV</span>
-                <span class="lang-en">Download CV</span>
-            </a>
-            <a href="index.html#contact" class="nav-link">
-                <span class="lang-ru">Контакты</span>
-                <span class="lang-en">Contact</span>
-            </a>
-        </nav>
-
-        <!-- Controls -->
-        <div class="nav-controls">
-            <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language"></button>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch theme"></button>
-            <a href="https://t.me/vlad_tarakanov" class="resume-btn">
-                <span class="lang-ru">Telegram</span>
-                <span class="lang-en">Telegram</span>
-            </a>
-            <button class="mobile-menu-btn">=</button>
-        </div>
+        <button class="menu-btn" onclick="toggleMenu()" aria-haspopup="true" aria-expanded="false" aria-controls="siteMenu">
+            <span class="lang-ru">Меню</span>
+            <span class="lang-en">Menu</span>
+        </button>
     </div>
 </header>
 
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-nav-links">
-        <a href="index.html#projects" class="mobile-nav-link">
-            <span class="lang-ru">Проекты</span>
-            <span class="lang-en">Projects</span>
+<!-- Плавающие тема/язык (только на главной, вместо шапки) -->
+<div class="floating-controls">
+    <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language"></button>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch theme"></button>
+</div>
+
+<!-- Site Menu (полная навигация — кейсы, визуал, CV, контакты, тема/язык) -->
+<div class="site-menu popover" id="siteMenu">
+    <nav class="site-menu-links">
+        <a href="project-mail-redesign.html" class="site-menu-link">
+            <span class="lang-ru">Редизайн почты</span>
+            <span class="lang-en">Mail Redesign</span>
         </a>
-        <a href="visuals.html" class="mobile-nav-link">
+        <a href="project-pin-mobile.html" class="site-menu-link">
+            <span class="lang-ru">PIN-код</span>
+            <span class="lang-en">PIN Code</span>
+        </a>
+        <a href="project-ai-assistant.html" class="site-menu-link">
+            <span class="lang-ru">Голосовой ассистент</span>
+            <span class="lang-en">Voice Assistant</span>
+        </a>
+        <a href="project-vaccine.html" class="site-menu-link">
+            <span class="lang-ru">Вакцинация</span>
+            <span class="lang-en">Vaccine App</span>
+        </a>
+        <a href="visuals.html" class="site-menu-link">
             <span class="lang-ru">Визуал</span>
             <span class="lang-en">Visuals</span>
         </a>
-        <!--<a href="index.html#visuals" class="mobile-nav-link">
-            <span class="lang-ru">Визуал</span>
-            <span class="lang-en">Visals</span>
-        </a>-->
-        <a href="CV_Vladialav_Tarakanov_Middle_Product_Designer_RU.pdf"
-           data-cv-ru="CV_Vladialav_Tarakanov_Middle_Product_Designer_RU.pdf"
+        <a href="CV_Vladialav_Tarakanov_Product_Designer_RU.pdf"
+           data-cv-ru="CV_Vladialav_Tarakanov_Product_Designer_RU.pdf"
            data-cv-en="CV_Vladialav_Tarakanov_Product_Designer_ENG.pdf"
-           class="mobile-nav-link cv-download-link" download>
-            <span class="lang-ru">Скачать CV</span>
-            <span class="lang-en">Download CV</span>
+           class="site-menu-link cv-link" target="_blank" rel="noopener">
+            <span class="lang-ru">Смотреть CV</span>
+            <span class="lang-en">Read CV</span>
         </a>
+    </nav>
 
-        <!-- <a href="mailto:tarakanav@bk.ru" class="mobile-nav-link">
-            <span>tarakanav@bk.ru</span>
-        </a>-->
-        <a href="https://t.me/vlad_tarakanov" class="mobile-nav-link">
-            <span>Telegram</span>
+    <div class="site-menu-contacts">
+        <button type="button" class="site-menu-contact-row copy-email" data-email="tarakanav@gmail.com" onclick="copyEmail(this)">
+            <span class="site-menu-contact-label">Email</span>
+            <span class="site-menu-contact-value">
+                <span class="copy-email-text">tarakanav@gmail.com</span>
+            </span>
+        </button>
+        <a href="https://t.me/vlad_tarakanov" class="site-menu-contact-row" target="_blank" rel="noopener">
+            <span class="site-menu-contact-label">Telegram</span>
+            <span class="site-menu-contact-value">vlad_tarakanov</span>
         </a>
-         <a href="https://www.linkedin.com/in/vladtarakanov/" class="mobile-nav-link">
-            <span>LinkedIn</span>
+        <a href="https://www.linkedin.com/in/vladtarakanov/" class="site-menu-contact-row" target="_blank" rel="noopener">
+            <span class="site-menu-contact-label">LinkedIn</span>
+            <span class="site-menu-contact-value">vladtarakanov</span>
         </a>
-         
-        <!-- <a href="index.html#about" class="mobile-nav-link">
-            <span class="lang-ru">О себе</span>
-            <span class="lang-en">About</span>
+        <a href="https://github.com/ProteinPower" class="site-menu-contact-row" target="_blank" rel="noopener">
+            <span class="site-menu-contact-label">GitHub</span>
+            <span class="site-menu-contact-value">ProteinPower</span>
         </a>
-        <a href="CV_Vladialav_Tarakanov_Middle_Product_Designer_RU.pdf" class="mobile-nav-link">
-            <span class="lang-ru">Скачать CV</span>
-            <span class="lang-en">Download CV</span>
-        </a>-->
     </div>
-  
-    
-    <!--<div class="mobile-menu-controls">
+
+    <div class="site-menu-controls">
         <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language"></button>
         <button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch theme"></button>
-    </div>-->
+    </div>
 </div>
+<div class="site-menu-backdrop" id="siteMenuBackdrop"></div>

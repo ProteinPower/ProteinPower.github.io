@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-ассистент для продуктивности — Влад Тараканов</title>
+    <title>AI-ассистент для продуктивности — Влад Тараканов</title>
     <meta name="description" content="Кейс-стади: Как редизайн PIN-кода ускорил вход с 20с до 4с">
     <!--<link rel="icon" href="favicon.ico">-->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="style.css">
-
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260718">
 </head>
-<body data-lang="ru">
+<body data-lang="ru" data-case-ru="PIN-код" data-case-en="PIN Code">
     <!-- Header -->
     <div id="header-placeholder"></div>
 
@@ -23,12 +24,6 @@
         <!-- Project Hero -->
         <section class="project-hero">
             <div class="section">
-                <div class="project-breadcrumb">
-                    <a href="index.html" class="breadcrumb-link">
-                        <span class="lang-ru">← Главная</span>
-                        <span class="lang-en">← Home</span>
-                    </a>
-                </div>
                 
                 <div class="project-header">
                     <div class="project-type">
@@ -41,10 +36,18 @@
                     </h1>
                     
                     <p class="project-subtitle">
-                        <span class="lang-ru">Разработка удобного сценария вопреки ресурсным и временным ограничениям</span>
+                        <span class="lang-ru">Разработка удобного сценария вопреки ресурсным и временным ограничениям</span>
 
                         <span class="lang-en">Developing a user-friendly scenario despite resource and time constraints</span>
                     </p>
+
+                    <a href="https://awdee.ru/entering-pin-code-on-tv-how-to-make-it-safe/" target="_blank" rel="noopener" class="case-mention">
+                        <svg class="case-mention-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                        <span class="case-mention-text">
+                            <span class="lang-ru">Кейс упомянут в статье Арт-директора KION — <b>«Ввод ПИН-кода на ТВ: как сделать его безопасным»</b></span>
+                            <span class="lang-en">Case mentioned in an article by KION's Art Director — <b>"PIN on TV: How to Make It Secure"</b></span>
+                        </span>
+                    </a>
                 </div>
 
                 <!-- Project Meta -->
@@ -85,6 +88,12 @@
                         <div class="meta-value"><span class="lang-ru">3 месяца</span><span class="lang-en">3 months</span></div>
                     </div>
                     
+
+                <!-- Summary bar -->
+                <div class="result-summary-bar">
+                    <span class="lang-ru">20с → 4с · 1000+ ч/мес · N → 0 обращений</span>
+                    <span class="lang-en">20s → 4s · 1000+ h/mo · N → 0 tickets</span>
+                </div>
                 </div>
             </div>
         </section>
@@ -114,12 +123,12 @@
                         <span class="lang-en">Mobile app of an online cinema for one of the leading streaming platforms (MAU 15m) </span>
 
                     <p>
-                        <span class="lang-ru">Когда я подключился к задаче, PIN-сценарий уже был реализован, но вызывал серьёзные проблемы: замедлял основной пользовательский путь и генерировал поток жалоб в поддержку.</span>
+                        <span class="lang-ru">Когда я подключился к задаче, PIN-сценарий уже был реализован, но вызывал серьёзные проблемы: замедлял основной пользовательский путь и генерировал поток жалоб в поддержку.</span>
                         <span class="lang-en">When I joined the project, the PIN scenario was already implemented, but it caused serious problems: it slowed down the main user journey and generated a stream of complaints to support.</span>
                     </p>
 
                     <p>
-                        <span class="lang-ru">Я предложил альтернативный сценарий, который требовал более сложной разработки, но давал значительно лучший опыт. На ревью с арт-директором, продактом и техлидом мы согласовали мой вариант.</span>
+                        <span class="lang-ru">Я предложил альтернативный сценарий, который требовал более сложной разработки, но давал значительно лучший опыт. На ревью с арт-директором, продактом и техлидом мы согласовали мой вариант.</span>
                         <span class="lang-en">I proposed an alternative scenario that required more complex development but provided a significantly better experience. In a review with the art director, product manager, and tech lead we agreed on my option.</span>
 
                         </p>
@@ -187,17 +196,17 @@
                         
                      <ul class="project-list">
                             <li>
-                                <span class="lang-ru">конфликтовал с основным пользовательским потоком</span>
+                                <span class="lang-ru">конфликтовал с основным пользовательским потоком</span>
                                 <span class="lang-en">conflicted with the main user flow</span>
                             </li>
                             
                             <li>
-                                <span class="lang-ru">увеличивал время до просмотра контента</span>
+                                <span class="lang-ru">увеличивал время до просмотра контента</span>
                                 <span class="lang-en">increased time to content consumption</span>
                             </li>
                             
                             <li>
-                                <span class="lang-ru">генерировал высокий поток обращений в поддержку</span>
+                                <span class="lang-ru">генерировал высокий поток обращений в поддержку</span>
                                 <span class="lang-en">generated a high volume of support requests</span>
                             </li>
                             
@@ -211,13 +220,13 @@
 
 
                     <p>
-                        <span class="lang-ru"><br><b>Проблема для бизнеса</b> в том, что плохо спроектированный сценарий влияет на ключевой сценарий и важные для продукта метрики (удержание, возвращаемость и тп).</span>
+                        <span class="lang-ru"><br><b>Проблема для бизнеса</b> в том, что плохо спроектированный сценарий влияет на ключевой сценарий и важные для продукта метрики (удержание, возвращаемость и тп).</span>
                         <span class="lang-en"><br><b>Business Problem</b> is that a poorly designed scenario affects the core user journey and important product metrics (retention, return rate, etc.).</span>
                     </p>
                
 
                     <p>
-                        <span class="lang-ru"><b>Проблема для пользователя</b> в том, что вместо выполнения ключевого действия они сталкиваются с проблемами которые не знают как решить.</span>
+                        <span class="lang-ru"><b>Проблема для пользователя</b> в том, что вместо выполнения ключевого действия они сталкиваются с проблемами которые не знают как решить.</span>
                         <span class="lang-en"><b>User Problem</b> is that instead of completing the core action, they encounter issues they don't know how to resolve.</span>
                 
                 </div>
@@ -229,17 +238,17 @@
                     </div>
 
                     <h2>
-                        <span class="lang-ru">Исследование и анализ</span>
+                        <span class="lang-ru">Исследование и анализ</span>
                         <span class="lang-en">Research & Discovery</span>
                     </h2>
 
                     <p>
-                        <span class="lang-ru">Чтобы разобраться в проблемах, я составил карты пути пользователей учитывая разные роли и статусы PIN.</span>
+                        <span class="lang-ru">Чтобы разобраться в проблемах, я составил карты пути пользователей учитывая разные роли и статусы PIN.</span>
                         <span class="lang-en">To understand the issues, I created user journey maps considering different roles and PIN statuses.</span>
                     </p>
 
                     <p>
-                        <span class="lang-ru">Так же проанализировал отзывы пользователей в App Store и Google Play, и данные из службы поддержки.</span>
+                        <span class="lang-ru">Так же проанализировал отзывы пользователей в App Store и Google Play, и данные из службы поддержки.</span>
                         <span class="lang-en">I also analyzed user reviews in the App Store and Google Play, as well as data from the support service.</span>
                     </p>
 
@@ -250,12 +259,12 @@
                     <div class="callout">
                         
                         <p>
-                            <span class="lang-ru italic"><b>Основные проблемные места и боли пользователей:</b></span>
+                            <span class="lang-ru italic"><b>Основные проблемные места и боли пользователей:</b></span>
                             <span class="lang-en italic"><b>Key problem areas and user pain points:</b></span>
                         </p>
 
                         <p>
-                                <span class="lang-ru"><b class="highlight">☹︎</b> нужно вводить PIN при каждом открытии карточки фильма с рейтингом 18+</span>
+                                <span class="lang-ru"><b class="highlight">☹︎</b> нужно вводить PIN при каждом открытии карточки фильма с рейтингом 18+</span>
                                 <span class="lang-en"><b class="highlight">☹︎</b> users have to enter the PIN every time they open a movie card with an 18+ rating</span>
                         </p>
 
@@ -265,7 +274,7 @@
                         </p>
                         
                         <p>
-                            <span class="lang-ru"><b class="highlight">☹︎</b> пользователи не понимают зачем нужен PIN и как он работает</span>
+                            <span class="lang-ru"><b class="highlight">☹︎</b> пользователи не понимают зачем нужен PIN и как он работает</span>
                             <span class="lang-en"><b class="highlight">☹︎</b> users don't understand why the PIN is needed and how it works</span>
                         </p>
                                 
@@ -300,7 +309,7 @@
                     </h2>
 
                     <p>
-                        <span class="lang-ru">Изначально задача стояла в реализации максимально простого и дешёвого решения, однако в процессе стало ясно, что такой подход не решает ключевые проблемы пользователей.
+                        <span class="lang-ru">Изначально задача стояла в реализации максимально простого и дешёвого решения, однако в процессе стало ясно, что такой подход не решает ключевые проблемы пользователей.
                         </span>
 
                         <span class="lang-en">Initially, the task was to implement the simplest and most cost-effective solution. However, it became clear during the process that this approach would not solve the core user problems.
@@ -308,14 +317,14 @@
                     </p>
 
                     <p>
-                        <span class="lang-ru">Я предложил сразу перейти на новые компоненты, без использования legacy-элементов, чтобы обеспечить лучший пользовательский опыт и упростить дальнейшую поддержку.</span>
+                        <span class="lang-ru">Я предложил сразу перейти на новые компоненты, без использования legacy-элементов, чтобы обеспечить лучший пользовательский опыт и упростить дальнейшую поддержку.</span>
                         <span class="lang-en">I proposed to switch directly to new components, without using legacy elements, to ensure a better user experience and simplify further maintenance.</span>
                     </p>
 
 
 
                     <p>
-                        <span class="lang-ru">Чтобы убедиться в эффективности нового варианта, я сделал прототип нового сценария и провел небольшое тестирование с пользователями.</span>
+                        <span class="lang-ru">Чтобы убедиться в эффективности нового варианта, я сделал прототип нового сценария и провел небольшое тестирование с пользователями.</span>
                         <span class="lang-en">To ensure the effectiveness of the new option, I created a prototype of the new scenario and conducted a small user test.</span>
                     </p>
 
@@ -334,7 +343,7 @@
                     </h3>
 
                     <p>
-                        <span class="lang-ru">Мы сегментировали аудиторию (новые/существующие, с PIN и без), разобрали ошибки старого сценария и уточнили ключевые критичные точки.</span>
+                        <span class="lang-ru">Мы сегментировали аудиторию (новые/существующие, с PIN и без), разобрали ошибки старого сценария и уточнили ключевые критичные точки.</span>
                         <span class="lang-en">We segmented the audience (new/existing, with PIN and without), analyzed the errors of the old scenario, and clarified the key critical points.</span>
                     </p>
         
@@ -357,7 +366,7 @@
                             <span class="lang-en">Full-screen format</span>
                         </li>
                         <li>
-                            <span class="lang-ru">Лучшие практики индустрии (банковские и системные паттерны)</span>
+                            <span class="lang-ru">Лучшие практики индустрии (банковские и системные паттерны)</span>
                             <span class="lang-en">Industry best practices (banking and system patterns)</span>
                         </li>
                         <li>
@@ -382,15 +391,15 @@
                     <ul class="project-list">
 
                         <li>
-                            <span class="lang-ru">PIN требуется только при входе в профиль</span>
+                            <span class="lang-ru">PIN требуется только при входе в профиль</span>
                             <span class="lang-en">PIN is only required when logging into the profile</span>
                         </li>
                         <li>
-                            <span class="lang-ru">Если PIN не нужен, его можно легко отключить в настройках</span>
+                            <span class="lang-ru">Если PIN не нужен, его можно легко отключить в настройках</span>
                             <span class="lang-en">If the PIN is not needed, it can be easily disabled in the settings</span>
                         </li>
                         <li>
-                            <span class="lang-ru">Добавлен онбординг для объяснения необходимости PIN</span>
+                            <span class="lang-ru">Добавлен онбординг для объяснения необходимости PIN</span>
                             <span class="lang-en">Onboarding added to explain the need for a PIN</span>
                         </li>
 
@@ -418,11 +427,11 @@
                             <span class="lang-en">Face ID / Touch ID</span>
                         </li>
                          <li>
-                            <span class="lang-ru">Автоподстановка кода из SMS при сбросе</span>
+                            <span class="lang-ru">Автоподстановка кода из SMS при сбросе</span>
                             <span class="lang-en">Auto-fill code from SMS during reset</span>
                         </li>
                         <li>
-                            <span class="lang-ru">Онбординг с объяснением, кому и когда нужен PIN</span>
+                            <span class="lang-ru">Онбординг с объяснением, кому и когда нужен PIN</span>
                             <span class="lang-en">Onboarding explaining who and when needs a PIN</span>
                         </li>
                         <li>
@@ -446,7 +455,7 @@
 
                     
                     <p>
-                        <span class="lang-ru">После запуска обновления мы получили отличные результаты как в пользовательском опыте, так и в бизнес-метриках. Пользователи, которым был нужен PIN, стали использовать его комфортнее, а те, кому он был не нужен, смогли легко его отключить.</span>
+                        <span class="lang-ru">После запуска обновления мы получили отличные результаты как в пользовательском опыте, так и в бизнес-метриках. Пользователи, которым был нужен PIN, стали использовать его комфортнее, а те, кому он был не нужен, смогли легко его отключить.</span>
                         <span class="lang-en">After launching the update, we achieved excellent results in both user experience and business metrics. Users who needed a PIN could now use it more comfortably, while those who didn't need it could easily disable it.</span>
                     </p>
                 
@@ -454,58 +463,27 @@
                     
                 </div>
 
-                <!-- Results Section 
-                Бонус: статья от Арт-директора KION
-
-                
-                -->
                 <div class="project-section py-40">
-
-                    <div class="results-grid">
-                        <div class="result-card">
-                            <div class="result-number lang-ru" ><a class="out-link"  href = "https://awdee.ru/entering-pin-code-on-tv-how-to-make-it-safe/">Ввод ПИН-кода на ТВ: как сделать его безопасным</a></div>
-                            <div class="result-number lang-en" ><a class="out-link"  href = "https://awdee.ru/entering-pin-code-on-tv-how-to-make-it-safe/">PIN on TV: How to Make It Secure</a></div>
-
-                            <div class="result-label">
-                                <span class="lang-ru">статья по теме от Арт-директора KION</span>
-                                <span class="lang-en">article on the topic by KION Art Director</span>
-                            </div>
-                        </div>
-                      
-                    </div>
-                    
-                    
-
 
                     <div class="project-navigation">
                         <a href="project-ai-assistant.html" class="nav-project">
-                            <div class="nav-project-label">
-                                <span class="lang-ru">Следующий проект</span>
-                                <span class="lang-en">Next Project</span>
+                            <div class="nav-project-cover">
+                                <img src="pr-ai-assistant-cover.png" alt="Voice Interface Project" loading="lazy">
                             </div>
-                            <div class="nav-project-title">
-                                <span class="lang-ru">Голосовой ассистент для TV →</span>
-                                <span class="lang-en">Voice Assistant for TV →</span>
+                            <div class="nav-project-text">
+                                <div class="nav-project-label">
+                                    <span class="lang-ru">Следующий проект</span>
+                                    <span class="lang-en">Next Project</span>
+                                </div>
+                                <div class="nav-project-title">
+                                    <span class="lang-ru">Голосовой ассистент для TV →</span>
+                                    <span class="lang-en">Voice Assistant for TV →</span>
+                                </div>
                             </div>
                         </a>
                     </div>
                 </div>
-                <!--<div class="project-navigation">
-                    <a href="project-vaccine.html" class="nav-project">
-                        <div class="nav-project-label">
-                            <span class="lang-ru">Следующий проект</span>
-                            <span class="lang-en">Next Project</span>
-                        </div>
-                        <div class="nav-project-title">
-                            <span class="lang-ru">Концепт приложения для вакцинации →</span>
-                            <span class="lang-en">Vaccinacion App Concept →</span>
-                        </div>
-                    </a>
-                </div>
-                </div>
 
-                 Navigation to other projects -->
-                
             </div>
         </div>
     </main>
@@ -513,6 +491,6 @@
     <!-- Footer -->
     <div id="footer-placeholder"></div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20260718"></script>
 </body>
 </html>

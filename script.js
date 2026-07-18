@@ -33,7 +33,7 @@ const globeIcon = `
 // Load Header
 async function loadHeader() {
   try {
-    const response = await fetch('header.html')
+    const response = await fetch('header.html', { cache: 'no-store' })
     if (!response.ok) throw new Error('Failed to load header')
     const headerHTML = await response.text()
     const headerPlaceholder = document.getElementById('header-placeholder')
@@ -48,7 +48,7 @@ async function loadHeader() {
 // Load Footer
 async function loadFooter() {
   try {
-    const response = await fetch('footer.html')
+    const response = await fetch('footer.html', { cache: 'no-store' })
     if (!response.ok) throw new Error('Failed to load footer')
     const footerHTML = await response.text()
     const footerPlaceholder = document.getElementById('footer-placeholder')
@@ -64,13 +64,27 @@ async function loadFooter() {
 document.addEventListener("DOMContentLoaded", async () => {
   await loadHeader()
   await loadFooter()
+  applyHeaderVariant()
   initializeTheme()
   initializeLanguage()
   initializeNavigation()
   initializeAnimations()
-  initializeMobileMenu()
+  initializeMenu()
+  initializeLightbox()
+  initializeCaseLinkFollow()
+  initializePhotoCycle()
+  initializeScrollHint()
+  initializeScrollProgress()
+  initializeLetterWave()
   setActiveNavLink()
 })
+
+// Главная страница (нет data-case-*) — без шапки, только плавающие тема/язык.
+// Внутренние страницы (кейсы, visuals) — полная шапка с расширенным Menu.
+function applyHeaderVariant() {
+  const isInnerPage = Boolean(document.body.dataset.caseRu)
+  document.body.classList.toggle("is-inner-page", isInnerPage)
+}
 
 // Theme Management
 function initializeTheme() {
@@ -118,6 +132,7 @@ function initializeLanguage() {
   updateLanguageToggleButton()
   updatePageTitle()
   updateCvLink()
+  updateBreadcrumb()
 }
 
 function toggleLanguage() {
@@ -127,10 +142,29 @@ function toggleLanguage() {
   updateLanguageToggleButton()
   updatePageTitle()
   updateCvLink()
+  updateBreadcrumb()
+}
+
+// Хлебная крошка в хедере: "Влад Тараканов / <Название кейса>".
+// Название берётся из data-case-ru/data-case-en на <body> — так header.html остаётся общим для всех страниц.
+function updateBreadcrumb() {
+  const sep = document.getElementById("breadcrumbSep")
+  const current = document.getElementById("breadcrumbCurrent")
+  if (!sep || !current) return
+
+  const caseTitle = currentLang === "ru" ? document.body.dataset.caseRu : document.body.dataset.caseEn
+
+  if (caseTitle) {
+    sep.hidden = false
+    current.textContent = caseTitle
+  } else {
+    sep.hidden = true
+    current.textContent = ""
+  }
 }
 
 function updateCvLink() {
-  const cvLinks = document.querySelectorAll(".cv-download-link")
+  const cvLinks = document.querySelectorAll(".cv-link")
   cvLinks.forEach((link) => {
     const cvHref = currentLang === "ru" ? link.dataset.cvRu : link.dataset.cvEn
     if (cvHref) {
@@ -170,7 +204,7 @@ function initializeNavigation() {
           top: offsetTop,
           behavior: "smooth",
         })
-        closeMobileMenu()
+        closeMenu()
       }
     })
   })
@@ -207,7 +241,7 @@ function initializeNavigation() {
 
 function setActiveNavLink() {
   const currentPage = window.location.pathname.split("/").pop() || "index.html"
-  const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link")
+  const navLinks = document.querySelectorAll(".sidebar-link")
 
   navLinks.forEach((link) => {
     link.classList.remove("active")
@@ -226,8 +260,8 @@ function setActiveNavLink() {
 function updateActiveNavLink() {
   // Update active nav link based on scroll position
   const sections = document.querySelectorAll("section[id]")
-  const navLinks = document.querySelectorAll('.nav-link[href^="#"]')
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link[href^="#"]')
+  const navLinks = document.querySelectorAll('.sidebar-link[href^="#"]')
+  const menuLinks = []
 
   let currentSection = ""
   sections.forEach((section) => {
@@ -246,8 +280,8 @@ function updateActiveNavLink() {
     }
   })
 
-  // Обновляем активные ссылки в мобильном меню
-  mobileNavLinks.forEach((link) => {
+  // Обновляем активные ссылки в меню
+  menuLinks.forEach((link) => {
     link.classList.remove("active")
     if (link.getAttribute("href") === `#${currentSection}`) {
       link.classList.add("active")
@@ -255,18 +289,14 @@ function updateActiveNavLink() {
   })
 }
 
-// Mobile Menu Management
-function initializeMobileMenu() {
-  const mobileMenuBtn = document.querySelector(".mobile-menu-btn")
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener("click", toggleMobileMenu)
-  }
+// Popover Management (Site Menu + Contact popover)
+function initializeMenu() {
+  // Кнопки .menu-btn и .contact-btn уже вызывают toggle*() через inline onclick в разметке —
+  // повторный addEventListener приводил бы к двойному вызову (открыть и тут же закрыть).
 
-
-  // ...existing code...
-  // Close menu when clicking on mobile nav links
-  const mobileNavLinks = document.querySelectorAll(".mobile-nav-link")
-  mobileNavLinks.forEach(link => {
+  // Закрываем поповер при клике на ссылку/контакт внутри него
+  const popoverLinks = document.querySelectorAll(".popover a, .popover .site-menu-contact-row")
+  popoverLinks.forEach(link => {
     link.addEventListener("click", (e) => {
       const href = link.getAttribute("href")
       if (!href) return
@@ -277,12 +307,12 @@ function initializeMobileMenu() {
       // Если ссылка ведёт на тот же путь и содержит хэш — делаем плавную прокрутку по месту
       if (url.hash && url.pathname === location.pathname) {
         e.preventDefault()
-        closeMobileMenu()
+        closeAllPopovers()
 
         const targetId = url.hash.slice(1)
         const targetElement = document.getElementById(targetId)
         if (targetElement) {
-          // Даем время на закрытие/анимацию меню и пересчет layout
+          // Даем время на закрытие/анимацию поповера и пересчет layout
           setTimeout(() => {
             const offsetTop = targetElement.offsetTop - 80 // учёт фиксированного хедера
             window.scrollTo({ top: offsetTop, behavior: "smooth" })
@@ -291,116 +321,100 @@ function initializeMobileMenu() {
         return
       }
 
-      // Если ссылка ведёт на другую страницу (включая index.html#projects с другой страницы),
-      // не предотвращаем переход — но закрываем меню небольшим таймаутом, чтобы не блокировать тап.
+      // Если ссылка ведёт на другую страницу, не предотвращаем переход,
+      // но закрываем поповер небольшим таймаутом, чтобы не блокировать тап.
       if (url.origin === location.origin) {
-        setTimeout(() => closeMobileMenu(), 50)
+        setTimeout(() => closeAllPopovers(), 50)
       }
     })
   });
-  /* Close menu when clicking on mobile nav links
-  const mobileNavLinks = document.querySelectorAll(".mobile-nav-link")
-  mobileNavLinks.forEach(link => {
-    link.addEventListener("click", (e) => {
-      // Проверяем, что это не ссылка на внешнюю страницу
-      const href = link.getAttribute("href")
-      if (href && !href.startsWith("http") && !href.startsWith("mailto:")) {
-        e.preventDefault()
-        closeMobileMenu()
-        
-        // Плавная прокрутка к секции
-        const targetId = href.split("#")[1]
-        if (targetId) {
-          const targetElement = document.getElementById(targetId)
-          if (targetElement) {
-            setTimeout(() => {
-              targetElement.scrollIntoView({ 
-                behavior: "smooth",
-                block: "start"
-              })
-            }, 300) // Небольшая задержка для закрытия меню
-          }
-        }
-      }
-    })
-  });*/
 
-  // Close menu when clicking outside
-  document.addEventListener("click", (e) => {
-    const mobileMenu = document.getElementById("mobileMenu")
-    const mobileMenuBtn = document.querySelector(".mobile-menu-btn")
+  // Закрытие по клику на бэкдроп
+  const backdrop = document.getElementById("siteMenuBackdrop")
+  if (backdrop) {
+    backdrop.addEventListener("click", closeAllPopovers)
+  }
 
-    if (
-      mobileMenu &&
-      mobileMenu.classList.contains("active") &&
-      !mobileMenu.contains(e.target) &&
-      !mobileMenuBtn.contains(e.target)
-    ) {
-      closeMobileMenu()
-    }
-  })
-
-  // Close menu on escape key
+  // Закрытие по Escape
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeMobileMenu()
-    }
-  })
-
-  // Close menu on window resize (если экран стал больше)
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 768) {
-      closeMobileMenu()
+      closeAllPopovers()
     }
   })
 }
-//////////
-// Глобальная функция для вызова из HTML
- function toggleMobileMenu() {
-  console.log("Кнопка нажата!") //fff
-  const mobileMenu = document.getElementById("mobileMenu")
-  const mobileMenuBtn = document.querySelector(".mobile-menu-btn")
 
-  if (mobileMenu) {
-    const isActive = mobileMenu.classList.contains("active")
-    
-    if (isActive) {
-      closeMobileMenu()
-    } else {
-      openMobileMenu()
+function togglePopover(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+
+  if (el.classList.contains("active")) {
+    closeAllPopovers()
+  } else {
+    closeAllPopovers()
+    openPopover(id)
+  }
+}
+
+function openPopover(id) {
+  const el = document.getElementById(id)
+  const backdrop = document.getElementById("siteMenuBackdrop")
+  const trigger = document.querySelector(`[aria-controls="${id}"]`)
+
+  if (el) {
+    el.classList.add("active")
+    backdrop?.classList.add("active")
+    trigger?.setAttribute("aria-expanded", "true")
+
+    // Контакт-поповер на мобилке получает тёмный overlay (см. CSS .contact-backdrop)
+    if (id === "contactPopover") {
+      backdrop?.classList.add("contact-backdrop")
+    }
+
+    // Меню в хедере всегда выравнивается по правому краю кнопки Menu,
+    // а не по краю viewport — иначе на широких экранах (.nav-container центрирован) они разъезжаются
+    if (id === "siteMenu" && trigger) {
+      const rect = trigger.getBoundingClientRect()
+      el.style.right = `${window.innerWidth - rect.right -15}px`
     }
   }
 }
 
-
-/////////
-
-
-
-function openMobileMenu() {
-  const mobileMenu = document.getElementById("mobileMenu")
-  const mobileMenuBtn = document.querySelector(".mobile-menu-btn")
-
-  if (mobileMenu && mobileMenuBtn) {
-    mobileMenu.classList.add("active")
-    mobileMenuBtn.classList.add("active")
-    mobileMenuBtn.textContent = "✕"
-    document.body.style.overflow = "hidden"
-  }
+function closeAllPopovers() {
+  document.querySelectorAll(".popover.active").forEach((el) => {
+    el.classList.remove("active")
+    document.querySelector(`[aria-controls="${el.id}"]`)?.setAttribute("aria-expanded", "false")
+  })
+  const backdrop = document.getElementById("siteMenuBackdrop")
+  backdrop?.classList.remove("active")
+  backdrop?.classList.remove("contact-backdrop")
 }
 
-function closeMobileMenu() {
-  const mobileMenu = document.getElementById("mobileMenu")
-  const mobileMenuBtn = document.querySelector(".mobile-menu-btn")
-
-  if (mobileMenu && mobileMenuBtn) {
-    mobileMenu.classList.remove("active")
-    mobileMenuBtn.classList.remove("active")
-    mobileMenuBtn.textContent = "="
-    document.body.style.overflow = ""
-  }
+// Глобальные функции для вызова из HTML
+function toggleMenu() {
+  togglePopover("siteMenu")
 }
 
+function toggleContact() {
+  togglePopover("contactPopover")
+}
+
+// Копирование email в буфер обмена
+function copyEmail(button) {
+  const email = button.dataset.email
+  const textEl = button.querySelector(".copy-email-text")
+  if (!email || !textEl) return
+
+  navigator.clipboard.writeText(email).then(() => {
+    const original = textEl.textContent
+    button.classList.add("copied")
+    textEl.textContent = currentLang === "ru" ? "Скопировано" : "Copied"
+
+    setTimeout(() => {
+      textEl.textContent = original
+      button.classList.remove("copied")
+    }, 1500)
+  }).catch(() => {})
+}
 
 ////////
 
@@ -408,6 +422,184 @@ function closeMobileMenu() {
 
 
 ///////
+// Lightbox (visuals.html) — с перелистыванием между картинками галереи
+let lightboxImages = []
+let lightboxIndex = 0
+
+function initializeLightbox() {
+  const lightbox = document.getElementById("lightbox")
+  if (!lightbox) return
+
+  lightboxImages = Array.from(document.querySelectorAll(".visual-item img"))
+  lightboxImages.forEach((img, index) => {
+    img.addEventListener("click", () => openLightbox(index))
+  })
+
+  const thumbsContainer = document.getElementById("lightboxThumbs")
+  if (thumbsContainer) {
+    lightboxImages.forEach((img, index) => {
+      const thumb = document.createElement("img")
+      thumb.className = "lightbox-thumb"
+      thumb.src = img.src
+      thumb.alt = img.alt || ""
+      thumb.addEventListener("click", () => openLightbox(index))
+      thumbsContainer.appendChild(thumb)
+    })
+  }
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox()
+  })
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("active")) return
+    if (e.key === "Escape") closeLightbox()
+    if (e.key === "ArrowLeft") lightboxPrev()
+    if (e.key === "ArrowRight") lightboxNext()
+  })
+}
+
+function openLightbox(index) {
+  const lightbox = document.getElementById("lightbox")
+  if (!lightbox || !lightboxImages.length) return
+
+  lightboxIndex = index
+  updateLightboxImage()
+  lightbox.classList.add("active")
+  document.body.style.overflow = "hidden"
+}
+
+function updateLightboxImage() {
+  const lightboxImg = document.getElementById("lightboxImg")
+  const img = lightboxImages[lightboxIndex]
+  if (!lightboxImg || !img) return
+
+  lightboxImg.src = img.src
+  lightboxImg.alt = img.alt || ""
+
+  document.querySelectorAll(".lightbox-thumb").forEach((thumb, index) => {
+    thumb.classList.toggle("active", index === lightboxIndex)
+  })
+}
+
+function lightboxPrev() {
+  if (!lightboxImages.length) return
+  lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length
+  updateLightboxImage()
+}
+
+function lightboxNext() {
+  if (!lightboxImages.length) return
+  lightboxIndex = (lightboxIndex + 1) % lightboxImages.length
+  updateLightboxImage()
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById("lightbox")
+  if (!lightbox) return
+
+  lightbox.classList.remove("active")
+  document.body.style.overflow = ""
+}
+
+// Кнопка "Смотреть кейс" следует за курсором внутри обложки (только на десктопе с точным указателем)
+function initializeCaseLinkFollow() {
+  const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  if (!isDesktop) return
+
+  document.querySelectorAll(".hover-scale").forEach((wrap) => {
+    const link = wrap.querySelector(".case-link")
+    if (!link) return
+
+    const position = (e) => {
+      const rect = wrap.getBoundingClientRect()
+      const linkRect = link.getBoundingClientRect()
+      const halfW = linkRect.width / 2 || 40
+      const halfH = linkRect.height / 2 || 16
+
+      const x = Math.min(Math.max(e.clientX - rect.left, halfW), rect.width - halfW)
+      const y = Math.min(Math.max(e.clientY - rect.top, halfH), rect.height - halfH)
+
+      link.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`
+    }
+
+    wrap.addEventListener("mouseenter", position)
+    wrap.addEventListener("mousemove", position)
+  })
+}
+
+// Клик по фото в сайдбаре переключает её по кругу; выбор сохраняется между визитами и темой/языком
+const PHOTO_CYCLE = ["v-brudda.png", "v-normal.png", "v-brains.png", "v-bubble.png"]
+
+function initializePhotoCycle() {
+  const img = document.querySelector(".sidebar-photo img")
+  if (!img) return
+
+  const saved = localStorage.getItem("sidebarPhoto")
+  if (saved && PHOTO_CYCLE.includes(saved)) {
+    img.setAttribute("src", saved)
+  }
+
+  img.addEventListener("click", () => {
+    const current = img.getAttribute("src")
+    const currentIndex = PHOTO_CYCLE.indexOf(current)
+    const next = PHOTO_CYCLE[(currentIndex + 1) % PHOTO_CYCLE.length]
+    img.setAttribute("src", next)
+    localStorage.setItem("sidebarPhoto", next)
+  })
+}
+
+// Подсказка "Листайте вниз" на мобилке — прячется, как только пользователь реально начал скроллить
+function initializeScrollHint() {
+  const hint = document.querySelector(".scroll-hint")
+  if (!hint) return
+
+  const onScroll = () => {
+    if (window.scrollY > 80) {
+      hint.classList.add("hidden")
+      window.removeEventListener("scroll", onScroll)
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true })
+}
+
+// Тонкая полоска прогресса скролла по странице (кейсы, кейс-страницы, visuals)
+function initializeScrollProgress() {
+  const bar = document.getElementById("scrollProgress")
+  if (!bar) return
+
+  const update = () => {
+    const scrollTop = window.scrollY
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
+    bar.style.width = `${progress}%`
+  }
+
+  update()
+  window.addEventListener("scroll", update, { passive: true })
+  window.addEventListener("resize", update)
+}
+
+// Буквы кнопки "Визуал"/"Visuals" оборачиваются в спаны для змейка-волны на hover (см. CSS .letter)
+function initializeLetterWave() {
+  document.querySelectorAll(".contact-btn, .sidebar-link-visuals").forEach((link) => {
+    link.querySelectorAll(":scope > span").forEach((span) => {
+      const text = span.textContent
+      span.textContent = ""
+      text.split("").forEach((char, index) => {
+        const letter = document.createElement("span")
+        letter.className = "letter"
+        const delay = `${index * 30}ms`
+        letter.style.transitionDelay = delay
+        letter.style.animationDelay = delay
+        letter.textContent = char
+        span.appendChild(letter)
+      })
+    })
+  })
+}
+
 // Animation Management
 function initializeAnimations() {
   // Intersection Observer for fade-in animations
@@ -494,6 +686,11 @@ function initializeInteractiveElements() {
 // Call after DOM is loaded
 document.addEventListener("DOMContentLoaded", initializeInteractiveElements)
 
-window.toggleMobileMenu = toggleMobileMenu
+window.toggleMenu = toggleMenu
+window.toggleContact = toggleContact
 window.toggleTheme = toggleTheme
 window.toggleLanguage = toggleLanguage
+window.copyEmail = copyEmail
+window.closeLightbox = closeLightbox
+window.lightboxPrev = lightboxPrev
+window.lightboxNext = lightboxNext

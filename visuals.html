@@ -11,75 +11,64 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260718">
 </head>
-<body data-lang="ru">
+<body data-lang="ru" data-case-ru="Визуал" data-case-en="Visuals">
     <!-- Header -->
     <div id="header-placeholder"></div>
 
     <!-- Main Content -->
     <main class="main-content">
         <!-- Visuals Section -->
-
-              <!-- Contact Section -->
-        <section id="contact" class="contact py-medium">
-            
-        </section>
-
-        
-            <div class="section">
-                <h3 class="section-title">
-                    <span class="lang-ru">Shots & Inspiration</span>
-                    <span class="lang-en">Shots & Inspiration</span>
-                </h3>
-                <div class="text-center"></div>
-                
-
-                
-                
-                    <div class="contact-links  py-small">
-
-                        <a class="contact-link-disable">
-
-                            <span class="lang-ru">Inspiration:</span>
-                            <span class="lang-en">Inspiration:</span>
-                        
-                        </a>
-
-                        <a href="mailto:tarakanav@bk.ru" class="contact-link">
-                         📌 Pinterest
-                        </a>
-                        <a href="https://t.me/vlad_tarakanov" class="contact-link" target="_blank">
-                        ✴ Are.na
-                        </a>
-
-                        
-                </div>
-                
-                
+            <div class="section visuals-intro">
+                <h1 class="section-title">
+                    <span class="lang-ru">Фабрика кайфариков</span>
+                    <span class="lang-en">Visuals Factory</span>
+                </h1>
+                <p class="visuals-lead py-small">
+                    <span class="lang-ru">Черпаю вдохновение в <a href="https://ru.pinterest.com/reality_shooter/" target="_blank" rel="noopener">Pinterest</a> и слежу за крутыми ребятами на <a href="https://www.are.na/vlad-tarakanov/channels" target="_blank" rel="noopener">Are.na</a>. Ниже — всякие красивые картинки, которые я сделал.</span>
+                    <span class="lang-en">I draw inspiration from <a href="https://ru.pinterest.com/reality_shooter/" target="_blank" rel="noopener">Pinterest</a> and follow great people on <a href="https://www.are.na/vlad-tarakanov/channels" target="_blank" rel="noopener">Are.na</a>. Below is what I made, some nice visuals.</span>
+                </p>
             </div>
 
             <div class="visuals-grid">
                         <!-- Add your images here -->
                         <div class="visual-item">
-                            <img src="cookie.png" alt="Visual work 1">
+                            <img src="cookie.png" alt="Cookie illustration" loading="lazy">
                         </div>
                         <div class="visual-item">
-                            <img src="mob-pixel.png" alt="Visual work 1">
+                            <img src="mob-pixel.png" alt="Pixel-art mobile screen" loading="lazy">
                         </div>
                         <div class="visual-item">
-                            <img src="web-yamaha.png" alt="Visual work 2">
+                            <img src="web-yamaha.png" alt="Yamaha web concept" loading="lazy">
                         </div>
                         <div class="visual-item">
-                            <img src="icons.png" alt="Visual work 3">
+                            <img src="icons.png" alt="Icon set" loading="lazy">
+                        </div>
+                        
+                        <div class="visual-item">
+                            <img src="weather blob.png" alt="Weather blob illustration" loading="lazy">
                         </div>
                         <div class="visual-item">
-                            <img src="mob-cinema.png" alt="Visual work 3">
+                            <img src="gant.png" alt="Gantt chart concept" loading="lazy">
                         </div>
                         <div class="visual-item">
-                            <img src="weather blob.png" alt="Visual work 3">
+                            <img src="car interface.png" alt="Car interface concept" loading="lazy">
                         </div>
+                        <div class="visual-item">
+                            <img src="mob-cinema.png" alt="Cinema app concept" loading="lazy">
+                        </div>
+                         <div class="visual-item">
+                            <img src="design-anons.jpg" alt="Design announcement" loading="lazy">
+                        </div>
+                         <div class="visual-item">
+                            <img src="App.png" alt="app" loading="lazy">
+                        </div>
+                        <div class="visual-item">
+                            <img src="dino.png" alt="Dino illustration" loading="lazy">
+                        </div>
+                       
                         <!-- 
                         <div class="visual-item">
                             <img src="sections.png" alt="Visual work 3">
@@ -89,9 +78,14 @@
                         </div>
                          Add more visual items as needed -->
             </div>
-        
-        
 
+            <div class="lightbox" id="lightbox">
+                <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+                <button type="button" class="lightbox-nav lightbox-prev" onclick="lightboxPrev()" aria-label="Previous image">‹</button>
+                <img class="lightbox-img" id="lightboxImg" src="" alt="">
+                <button type="button" class="lightbox-nav lightbox-next" onclick="lightboxNext()" aria-label="Next image">›</button>
+                <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+            </div>
 
 
         
@@ -100,6 +94,6 @@
     <!-- Footer -->
     <div id="footer-placeholder"></div>
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20260718" defer></script>
 </body>
 </html>
