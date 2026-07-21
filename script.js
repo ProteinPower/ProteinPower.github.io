@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   initializePhotoCycle()
   initializeScrollHint()
   initializeScrollProgress()
+  initializeFloatingCta()
   initializeLetterWave()
   setActiveNavLink()
 })
@@ -528,8 +529,10 @@ function initializeCaseLinkFollow() {
   })
 }
 
-// Клик по фото в сайдбаре переключает её по кругу; выбор сохраняется между визитами и темой/языком
-const PHOTO_CYCLE = ["v-brudda.png", "v-normal.png", "v-brains.png", "v-bubble.png"]
+// Фото в сайдбаре автоматически переключается по кругу; клик останавливает автопрокрутку и переходит в ручной режим (выбор сохраняется между визитами и темой/языком)
+const PHOTO_CYCLE = ["v-brudda.png", "v-brains.png", "v-bubble.png", "v-normal.png"]
+const PHOTO_AUTO_START_DELAY_MS = 2000
+const PHOTO_AUTO_INTERVAL_MS = 2000
 
 function initializePhotoCycle() {
   const img = document.querySelector(".sidebar-photo img")
@@ -540,11 +543,43 @@ function initializePhotoCycle() {
     img.setAttribute("src", saved)
   }
 
-  img.addEventListener("click", () => {
+  const advance = () => {
     const current = img.getAttribute("src")
     const currentIndex = PHOTO_CYCLE.indexOf(current)
     const next = PHOTO_CYCLE[(currentIndex + 1) % PHOTO_CYCLE.length]
     img.setAttribute("src", next)
+    return next
+  }
+
+  let autoTimer = null
+  let autoInterval = null
+
+  const stopAutoCycle = () => {
+    if (autoTimer) clearTimeout(autoTimer)
+    if (autoInterval) clearInterval(autoInterval)
+    autoTimer = null
+    autoInterval = null
+  }
+
+  const tick = () => {
+    const next = advance()
+    if (PHOTO_CYCLE.indexOf(next) === PHOTO_CYCLE.length - 1) {
+      stopAutoCycle()
+    }
+  }
+
+  if (!saved) {
+    autoTimer = setTimeout(() => {
+      tick()
+      if (autoTimer !== null) {
+        autoInterval = setInterval(tick, PHOTO_AUTO_INTERVAL_MS)
+      }
+    }, PHOTO_AUTO_START_DELAY_MS)
+  }
+
+  img.addEventListener("click", () => {
+    stopAutoCycle()
+    const next = advance()
     localStorage.setItem("sidebarPhoto", next)
   })
 }
@@ -579,6 +614,24 @@ function initializeScrollProgress() {
   update()
   window.addEventListener("scroll", update, { passive: true })
   window.addEventListener("resize", update)
+}
+
+// Плавающая кнопка "Написать в TG" на кейсах — появляется, когда в вьюпорте видна секция "Следующий проект" (конец кейса)
+function initializeFloatingCta() {
+  const btn = document.querySelector(".floating-cta")
+  const trigger = document.querySelector(".next-project")
+  if (!btn || !trigger) return
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        btn.classList.toggle("visible", entry.isIntersecting)
+      })
+    },
+    { threshold: 0.1 }
+  )
+
+  observer.observe(trigger)
 }
 
 // Буквы кнопки "Визуал"/"Visuals" оборачиваются в спаны для змейка-волны на hover (см. CSS .letter)
